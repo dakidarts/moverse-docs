@@ -41,6 +41,7 @@ deploy/release.sh                  pull, install, migrate, collect, restart
 deploy/moverse-check-license.*      LicenseHub revalidation timer
 deploy/moverse-send-campaigns.*     scheduled campaign sender
 deploy/moverse-run-automations.*    delayed automation delivery
+deploy/moverse-publish-scheduled.*  due scheduled CMS pages
 deploy/moverse-rollup-analytics.*   daily analytics rollups</code></div>
 </section><section id="layout" style="margin-bottom:2.4rem">
   <p class="eyebrow">Where it lives</p>
@@ -54,7 +55,7 @@ deploy/moverse-rollup-analytics.*   daily analytics rollups</code></div>
 </section><section id="env" style="margin-bottom:2.4rem">
   <p class="eyebrow">Configuration</p>
   <h2>Environment</h2>
-  <p>Copy <code>deploy/.env.example</code> to <code>.env</code> and edit it. Keep <code>MOVERSE_ENV=demo</code> for the public preview; a normal install omits it.</p><div class="code-block"><code>DEBUG=0
+  <p>Copy <code>deploy/.env.example</code> to <code>.env</code> and edit it. Keep <code>MOVERSE_ENV=demo</code> for the public preview; a normal install omits it. Production refuses to start with a placeholder or short <code>SECRET_KEY</code>.</p><div class="code-block"><code>DEBUG=0
 SECRET_KEY=...
 ALLOWED_HOSTS=demo-moverse.dakidarts.com,127.0.0.1
 CSRF_TRUSTED_ORIGINS=https://demo-moverse.dakidarts.com
@@ -69,7 +70,7 @@ sudo systemctl enable --now moverse
 sudo cp deploy/moverse-*.service deploy/moverse-*.timer /etc/systemd/system/
 sudo systemctl enable --now moverse-check-license.timer \
   moverse-send-campaigns.timer moverse-run-automations.timer \
-  moverse-rollup-analytics.timer</code></div><p>The health check is <code>curl -fsS http://127.0.0.1:8054/health/</code>; it returns JSON with the database state, version, edition and environment.</p>
+  moverse-publish-scheduled.timer moverse-rollup-analytics.timer</code></div><p>The health check is <code>curl -fsS http://127.0.0.1:8054/health/</code>; it returns JSON with the database state, version, edition and environment.</p>
 </section><section id="nginx" style="margin-bottom:2.4rem">
   <p class="eyebrow">The edge</p>
   <h2>nginx and HTTPS</h2>
