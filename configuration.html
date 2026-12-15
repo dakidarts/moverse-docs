@@ -61,11 +61,11 @@
 </section><section id="storage" style="margin-bottom:2.4rem">
   <p class="eyebrow">Storage</p>
   <h2>Media and storage</h2>
-  <p>By default files are written to <code>media/</code>. To serve from S3 or S3 + CloudFront, choose the backend, enter the bucket, region, encrypted access keys and (for CloudFront) the distribution domain. Keys are encrypted with the site secret before they reach the database; leaving them blank keeps the stored values.</p><figure class="shot ">
+  <p>By default files are written to <code>media/</code>. To serve from S3 or S3 + CloudFront, choose the backend, enter the bucket, region, encrypted access keys and (for CloudFront) the distribution domain and distribution ID. Keys are encrypted with the site secret before they reach the database; leaving them blank keeps the stored values.</p><p>The Storage tab can test the bucket connection, sync every local media file to the bucket (skipping files already present at the same size, with optional CloudFront invalidation) and enable <b>CDN-only</b> mode. In CDN-only mode uploads go straight to S3, existing <code>/media/</code> references in pages, emails and banners are rewritten to the CDN URL, and the media library serves only remote assets.</p><figure class="shot ">
   <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
-  <img src="assets/screenshots/settings-storage.png" alt="Storage and CDN settings with encrypted credentials." loading="lazy" data-lightbox data-caption="Storage and CDN settings with encrypted credentials.">
-  <figcaption>Storage and CDN settings with encrypted credentials.</figcaption>
-</figure><div class="callout callout--danger"><b>Switch before uploading</b><p>Changing storage does not move existing files. Migrate the bucket contents first if the library already has files.</p></div>
+  <img src="assets/screenshots/settings-storage.png" alt="Storage and CDN settings with encrypted credentials, connection test and sync." loading="lazy" data-lightbox data-caption="Storage and CDN settings with encrypted credentials, connection test and sync.">
+  <figcaption>Storage and CDN settings with encrypted credentials, connection test and sync.</figcaption>
+</figure><div class="callout"><b>Sync before switching</b><p>Run <b>Sync local media</b> (or <code>manage.py sync_media_to_cdn</code>) before enabling CDN-only mode so older local files are in the bucket first. Sync never deletes remote objects unless explicitly requested.</p></div>
 </section><section id="navigation" style="margin-bottom:2.4rem">
   <p class="eyebrow">Navigation</p>
   <h2>Navigation and footer menus</h2>
