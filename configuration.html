@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuration · Settings · MOVERSE Documentation</title>
+<meta name="description" content="Everything a buyer can change without touching code: brand, theme, social links, SEO, storage, providers and the demo switch.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-header">
+  <div class="wrap">
+    <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+    <nav class="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Install</a><a href="configuration.html" class="on">Configure</a><a href="content-studio.html">Content</a><a href="commerce.html">Commerce</a><a href="email.html">Email</a><a href="operations.html">Operations</a><a href="deployment.html">Deploy</a><a href="licensing.html">Licensing</a><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a></nav>
+    <div class="docs-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn--teal btn--sm" href="installation.html"><i class="bi bi-download"></i> Get started</a>
+      <button class="icon-btn docs-burger" type="button" data-docs-burger aria-expanded="false" aria-label="Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="On this page"><a href="#where">Where</a><a href="#brand">Brand</a><a href="#theme">Theme</a><a href="#social">Social</a><a href="#seo">SEO</a><a href="#storage">Storage</a><a href="#navigation">Navigation</a><a href="#providers">Providers</a><a href="#demo">Demo & maintenance</a></aside>
+  <div class="docs-content">
+    <p class="eyebrow">Settings</p>
+    <h1>Configuration</h1>
+    <p class="lede">Everything a buyer can change without touching code: brand, theme, social links, SEO, storage, providers and the demo switch.</p>
+    <section id="where" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Configuration</p>
+  <h2>Where settings live</h2>
+  <p>Sign in as staff and open <code>/space/settings/</code>. The workbench is tabbed: <b>General</b>, <b>Branding</b>, <b>Theme</b>, <b>Social</b>, <b>SEO &amp; tracking</b> and <b>Storage &amp; CDN</b>. Every value is stored in the database, so nothing needs a redeploy.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/settings-general.png" alt="General settings: identity, contact, domain, currency and house facts." loading="lazy" data-lightbox data-caption="General settings: identity, contact, domain, currency and house facts.">
+  <figcaption>General settings: identity, contact, domain, currency and house facts.</figcaption>
+</figure>
+</section><section id="brand" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Branding</p>
+  <h2>Brand, contact and the house facts</h2>
+  <p>The General tab holds the brand name, short name, legal name, tagline, description, public email, support and sales email, phone, WhatsApp, full address, timezone, currency, default language, opening hours, check-in and check-out times and the footer note.</p><p>These values are used everywhere: page copy tokens, emails, structured data, invoices and the console. Change the brand once and the whole application follows. Per-language brand copy is stored beside English and edited in the same form where available.</p>
+</section><section id="theme" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Theme</p>
+  <h2>Theme and typography</h2>
+  <p>The Theme tab is a live design-token editor. Colours for the light and dark themes, the display/body/mono font families and stylesheet, the radius scale, base type size, heading scale and custom CSS are applied to the public site and the console immediately after saving.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/settings-theme.png" alt="Theme tokens for both light and dark modes." loading="lazy" data-lightbox data-caption="Theme tokens for both light and dark modes.">
+  <figcaption>Theme tokens for both light and dark modes.</figcaption>
+</figure><div class="callout"><b>One token set, two modes</b><p>Light and dark are generated from the same values. The console remembers each person's choice; the public site follows the configured default.</p></div>
+</section><section id="social" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Social</p>
+  <h2>Social profiles</h2>
+  <p>Add only real profiles. Each row has a platform, an optional label, the URL, ordering and where it appears (header or footer). They feed the footer, the header when enabled, and structured data. Use the built-in platforms or a custom link.</p>
+</section><section id="seo" style="margin-bottom:2.4rem">
+  <p class="eyebrow">SEO</p>
+  <h2>SEO, sharing and tracking</h2>
+  <p>Set the default SEO title and description, keywords, and optional analytics identifiers (Google Analytics, Tag Manager, Meta Pixel, Microsoft Clarity). Individual pages override the title, description, social image, canonical URL and indexability in the Content Studio.</p><p>Sitemap and robots are generated: the sitemap lists published, indexable pages and the robots file disallows the console and account paths.</p>
+</section><section id="storage" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Storage</p>
+  <h2>Media and storage</h2>
+  <p>By default files are written to <code>media/</code>. To serve from S3 or S3 + CloudFront, choose the backend, enter the bucket, region, encrypted access keys and (for CloudFront) the distribution domain. Keys are encrypted with the site secret before they reach the database; leaving them blank keeps the stored values.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/settings-storage.png" alt="Storage and CDN settings with encrypted credentials." loading="lazy" data-lightbox data-caption="Storage and CDN settings with encrypted credentials.">
+  <figcaption>Storage and CDN settings with encrypted credentials.</figcaption>
+</figure><div class="callout callout--danger"><b>Switch before uploading</b><p>Changing storage does not move existing files. Migrate the bucket contents first if the library already has files.</p></div>
+</section><section id="navigation" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Navigation</p>
+  <h2>Navigation and footer menus</h2>
+  <p><code>/space/studio/navigation/</code> manages the header, mobile drawer, footer columns and legal row. Each item has a label, URL, order, active state and a new-tab flag. Labels can be translated per language.</p>
+</section><section id="providers" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Integrations</p>
+  <h2>Payment and email providers</h2>
+  <p>Payment credentials live at <code>/space/payments/</code>; email delivery lives at <code>/space/emails/provider/</code>. Both store secrets encrypted and show the exact webhook URL to paste into the provider. Social sign-in credentials live at <code>/space/accounts/providers/</code>, with the callback URL for each provider.</p>
+</section><section id="demo" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Operations</p>
+  <h2>Demo mode and maintenance</h2>
+  <p>Set <code>MOVERSE_ENV=demo</code> in the environment to make an installation read-only. Every unsafe request is refused except documented auth, tracking and webhook paths. The public demo at <code>demo-moverse.dakidarts.com</code> runs this way.</p><p>Maintenance mode is a checkbox in General settings with a message; staff keep working while the public sees the notice.</p>
+</section>
+  </div>
+</div>
+</main>
+<footer class="docs-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+        <p>A riverfront spa and resort, made as a Django application. This manual is for the people who will run it, rebrand it and hand it to their own clients.</p>
+      </div>
+      <div><h3>The manual</h3><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce &amp; bookings</a></div>
+      <div><h3>The systems</h3><a href="email.html">Email Studio</a><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a></div>
+      <div><h3>More</h3><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a><a href="features.html">All features</a><a href="https://dakidarts.com">Dakid Arts</a></div>
+    </div>
+    <div class="footer-base"><span>© 2026 MOVERSE · Dakid Arts®. Built slowly on the Singapore River.</span><span>Django 5.2 · Six languages · UUID everywhere</span></div>
+  </div>
+</footer>
+<div class="lightbox" data-lightbox-root hidden></div>
+<script src="assets/js/docs.js"></script>
+</body>
+</html>

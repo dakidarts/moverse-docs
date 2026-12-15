@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commerce &amp; bookings · Selling · MOVERSE Documentation</title>
+<meta name="description" content="The boutique, the payments and the front desk: catalog, orders, providers and reservations.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-header">
+  <div class="wrap">
+    <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+    <nav class="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Install</a><a href="configuration.html">Configure</a><a href="content-studio.html">Content</a><a href="commerce.html" class="on">Commerce</a><a href="email.html">Email</a><a href="operations.html">Operations</a><a href="deployment.html">Deploy</a><a href="licensing.html">Licensing</a><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a></nav>
+    <div class="docs-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn--teal btn--sm" href="installation.html"><i class="bi bi-download"></i> Get started</a>
+      <button class="icon-btn docs-burger" type="button" data-docs-burger aria-expanded="false" aria-label="Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="On this page"><a href="#catalog">Catalog</a><a href="#products">Products</a><a href="#orders">Orders</a><a href="#payments">Payments</a><a href="#extras">Coupons & reviews</a><a href="#bookings">Bookings</a></aside>
+  <div class="docs-content">
+    <p class="eyebrow">Selling</p>
+    <h1>Commerce & bookings</h1>
+    <p class="lede">The boutique, the payments and the front desk: catalog, orders, providers and reservations.</p>
+    <section id="catalog" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Catalog</p>
+  <h2>Catalog types</h2>
+  <p>The catalog holds rooms and villas, spa rituals, retreats, experiences, projects, journal posts, boutique products, team members, offers, dining venues, gallery photographs, questions and guest notes. Every item has a UUID key, a readable public slug, categories, tags, translations, SEO fields and telemetry counters.</p><p>Each type has a workbench at <code>/space/catalog/&lt;type&gt;/</code> with search, category and status filters, pagination, thumbnail rows, create/edit forms with translation tabs, and delete.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/catalog-rooms.png" alt="The rooms workbench: thumbnails, categories, price captions and state." loading="lazy" data-lightbox data-caption="The rooms workbench: thumbnails, categories, price captions and state.">
+  <figcaption>The rooms workbench: thumbnails, categories, price captions and state.</figcaption>
+</figure>
+</section><section id="products" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Products</p>
+  <h2>Products</h2>
+  <p>Products add SKU, stock, low-stock threshold, compare-at price, weight, options, variants, shipping note, digital and backorder flags, rating and review count. The public detail template renders a real buy box with options, quantity and add-to-bag.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/catalog-product-edit.png" alt="Editing a product with its media, stock and translations." loading="lazy" data-lightbox data-caption="Editing a product with its media, stock and translations.">
+  <figcaption>Editing a product with its media, stock and translations.</figcaption>
+</figure>
+</section><section id="orders" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Orders</p>
+  <h2>Orders and fulfilment</h2>
+  <p>Orders are created at checkout with line items, addresses, totals, currency, coupon, shipping method and payment state. The workbench can update the status, mark a bank transfer as paid, record a shipment with tracking, or record a refund (which asks the provider when one is configured).</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/commerce-order-detail.png" alt="An order with items, payments, shipments and the action panels." loading="lazy" data-lightbox data-caption="An order with items, payments, shipments and the action panels.">
+  <figcaption>An order with items, payments, shipments and the action panels.</figcaption>
+</figure>
+</section><section id="payments" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Payments</p>
+  <h2>Payment providers and webhooks</h2>
+  <p>Stripe, PayPal, Flutterwave and manual bank transfer can be enabled independently. Each has a mode (test or live), public and secret keys, an optional webhook secret, currencies and JSON extras for endpoint overrides. Secrets are encrypted at rest.</p><p>The webhook endpoints are:</p><div class="code-block"><code>/webhooks/stripe/
+/webhooks/paypal/
+/webhooks/flutterwave/</code></div><p>Each callback is signature-verified, stored once (idempotent by event ID), processed, and visible in the console under Payments → Webhook events. Settlement marks the order paid and decrements stock exactly once. Failed or invalid events keep their raw payload for inspection.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/payments.png" alt="Provider cards with modes, encrypted keys and the webhook URL." loading="lazy" data-lightbox data-caption="Provider cards with modes, encrypted keys and the webhook URL.">
+  <figcaption>Provider cards with modes, encrypted keys and the webhook URL.</figcaption>
+</figure><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/commerce-orders.png" alt="Orders with payment and fulfilment state." loading="lazy" data-lightbox data-caption="Orders with payment and fulfilment state.">
+  <figcaption>Orders with payment and fulfilment state.</figcaption>
+</figure>
+</section><section id="extras" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Commerce extras</p>
+  <h2>Coupons, shipping and reviews</h2>
+  <p>Coupons support percentage or fixed discounts, minimum spend, usage limits, date windows and a scope (everything, boutique or stays). Shipping methods have a price, a free-over threshold and a country list. Product reviews arrive unapproved and are moderated; approving one recalculates the product's rating and count.</p>
+</section><section id="workbench" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Beyond checkout</p>
+  <h2>The commerce workbench</h2>
+  <p>Beyond the order table there is a full workbench: printable invoices and packing slips, order notes (optionally visible to the customer), manual orders taken at the desk, abandoned-cart reminders, an inventory ledger with a stock page, a returns workflow, customer profiles with lifetime value, review moderation and coupon/shipping management.</p>
+</section><section id="bookings" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Bookings</p>
+  <h2>Bookings and the front desk</h2>
+  <p>The public booking form creates a request for a room, ritual, retreat or experience. Requests carry a number, guest details, dates, guests, notes, source and a generic catalog link. The console confirms, checks in and out, cancels, assigns a room, records payment state and keeps a timeline of staff notes.</p><p>The 14-day calendar shows each room's occupancy and availability blocks. Assigning a room checks overlapping stays and inventory first, so the house cannot be double-booked by accident.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/bookings-calendar.png" alt="Two weeks of the house at a glance: stays, blocks and free rooms." loading="lazy" data-lightbox data-caption="Two weeks of the house at a glance: stays, blocks and free rooms.">
+  <figcaption>Two weeks of the house at a glance: stays, blocks and free rooms.</figcaption>
+</figure><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/bookings-list.png" alt="Booking requests with status, dates and payment state." loading="lazy" data-lightbox data-caption="Booking requests with status, dates and payment state.">
+  <figcaption>Booking requests with status, dates and payment state.</figcaption>
+</figure>
+</section>
+  </div>
+</div>
+</main>
+<footer class="docs-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+        <p>A riverfront spa and resort, made as a Django application. This manual is for the people who will run it, rebrand it and hand it to their own clients.</p>
+      </div>
+      <div><h3>The manual</h3><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce &amp; bookings</a></div>
+      <div><h3>The systems</h3><a href="email.html">Email Studio</a><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a></div>
+      <div><h3>More</h3><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a><a href="features.html">All features</a><a href="https://dakidarts.com">Dakid Arts</a></div>
+    </div>
+    <div class="footer-base"><span>© 2026 MOVERSE · Dakid Arts®. Built slowly on the Singapore River.</span><span>Django 5.2 · Six languages · UUID everywhere</span></div>
+  </div>
+</footer>
+<div class="lightbox" data-lightbox-root hidden></div>
+<script src="assets/js/docs.js"></script>
+</body>
+</html>

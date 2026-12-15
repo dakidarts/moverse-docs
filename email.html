@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email &amp; newsletter · Audience · MOVERSE Documentation</title>
+<meta name="description" content="Subscribers, segments, templates, campaigns, automations and real delivery.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-header">
+  <div class="wrap">
+    <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+    <nav class="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Install</a><a href="configuration.html">Configure</a><a href="content-studio.html">Content</a><a href="commerce.html">Commerce</a><a href="email.html" class="on">Email</a><a href="operations.html">Operations</a><a href="deployment.html">Deploy</a><a href="licensing.html">Licensing</a><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a></nav>
+    <div class="docs-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn--teal btn--sm" href="installation.html"><i class="bi bi-download"></i> Get started</a>
+      <button class="icon-btn docs-burger" type="button" data-docs-burger aria-expanded="false" aria-label="Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="On this page"><a href="#subscribers">Subscribers</a><a href="#segments">Segments</a><a href="#templates">Templates</a><a href="#campaigns">Campaigns</a><a href="#automations">Automations</a><a href="#delivery">Delivery</a><a href="#events">Events</a></aside>
+  <div class="docs-content">
+    <p class="eyebrow">Audience</p>
+    <h1>Email & newsletter</h1>
+    <p class="lede">Subscribers, segments, templates, campaigns, automations and real delivery.</p>
+    <section id="subscribers" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Audience</p>
+  <h2>Subscribers and consent</h2>
+  <p>People become subscribers through the footer or a newsletter section, a checkout, an import or the console. New signups are <b>pending</b> until they confirm via a double opt-in email; only confirmed people are mailed. Each subscriber has a source, locale, tags, consent and confirmation timestamps, bounce count and a private unsubscribe token.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/newsletter-subscribers.png" alt="Subscribers with their state, source, language and join date." loading="lazy" data-lightbox data-caption="Subscribers with their state, source, language and join date.">
+  <figcaption>Subscribers with their state, source, language and join date.</figcaption>
+</figure>
+</section><section id="segments" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Audience</p>
+  <h2>Segments</h2>
+  <p>A segment is a saved audience. Rules can filter by status, locale, source or tags, and people can be added by hand. Campaigns choose a segment; leaving it empty mails every confirmed subscriber.</p>
+</section><section id="templates" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Templates</p>
+  <h2>Email templates</h2>
+  <p>The Email Studio at <code>/space/emails/</code> keeps reusable letters: campaign, transactional or automation. Each has a subject, preheader, HTML body, plain-text body and active flag. The editor is a WYSIWYG canvas with a block inserter (heading, paragraph, button, image, divider, spacer, quote), merge fields and a live preview.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/email-studio.png" alt="The template library with delivery state in view." loading="lazy" data-lightbox data-caption="The template library with delivery state in view.">
+  <figcaption>The template library with delivery state in view.</figcaption>
+</figure>
+</section><section id="campaigns" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Campaigns</p>
+  <h2>Campaigns</h2>
+  <p>A campaign has a name, subject, preheader, sender, reply-to, segment and template. Write the body in the editor, send a test to yourself, then send now or schedule it. Sending queues a recipient row per subscriber and delivers in batches; each row records sent, failed, opened or clicked. The campaign keeps delivered, opened, clicked, bounced and failed counters and an open rate.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/newsletter-campaign-editor.png" alt="Writing a campaign: envelope, block editor, live preview and results." loading="lazy" data-lightbox data-caption="Writing a campaign: envelope, block editor, live preview and results.">
+  <figcaption>Writing a campaign: envelope, block editor, live preview and results.</figcaption>
+</figure>
+</section><section id="automations" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Automations</p>
+  <h2>Automations</h2>
+  <p>Automations react to real events: a confirmed subscription, a paid order, a booking request or a tag. Each chooses a template, an optional segment and a delay. Immediate runs send at once; delayed runs are delivered by the <code>run_automations</code> command, which the included timer runs every ten minutes.</p>
+</section><section id="delivery" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Delivery</p>
+  <h2>Delivery: SMTP or an ESP</h2>
+  <p>Two transports are supported:</p><ul><li><b>SMTP</b> - any host, port, username, password and TLS/SSL choice. Perfect for your own mail server.</li><li><b>ESP</b> - SendGrid, Mailgun, Postmark or Amazon SES, with an API key and (for Mailgun) a domain.</li></ul><p>Passwords and keys are encrypted. In development, mail prints to the terminal; in production it uses the configured transport. Transactional mail (password resets, receipts, ticket replies) shares the same settings.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/email-provider.png" alt="Delivery settings for SMTP or a service provider." loading="lazy" data-lightbox data-caption="Delivery settings for SMTP or a service provider.">
+  <figcaption>Delivery settings for SMTP or a service provider.</figcaption>
+</figure>
+</section><section id="events" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Events</p>
+  <h2>Provider events</h2>
+  <p>Opens, clicks, bounces and spam complaints can be posted back by the provider. Events are stored raw, update the subscriber's state and the campaign counters, and are visible to staff. Bounced or complaining addresses are suppressed from future sends.</p><p>Campaign emails are instrumented before they leave: every link is rewritten through a click tracker and a one-pixel open beacon is appended, so opens and clicks are counted per recipient exactly once and shown against the campaign.</p>
+</section>
+  </div>
+</div>
+</main>
+<footer class="docs-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+        <p>A riverfront spa and resort, made as a Django application. This manual is for the people who will run it, rebrand it and hand it to their own clients.</p>
+      </div>
+      <div><h3>The manual</h3><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce &amp; bookings</a></div>
+      <div><h3>The systems</h3><a href="email.html">Email Studio</a><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a></div>
+      <div><h3>More</h3><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a><a href="features.html">All features</a><a href="https://dakidarts.com">Dakid Arts</a></div>
+    </div>
+    <div class="footer-base"><span>© 2026 MOVERSE · Dakid Arts®. Built slowly on the Singapore River.</span><span>Django 5.2 · Six languages · UUID everywhere</span></div>
+  </div>
+</footer>
+<div class="lightbox" data-lightbox-root hidden></div>
+<script src="assets/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licensing · Distributions · MOVERSE Documentation</title>
+<meta name="description" content="Dakid Arts enforcement, the Codester marketplace edition and the read-only demo.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-header">
+  <div class="wrap">
+    <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+    <nav class="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Install</a><a href="configuration.html">Configure</a><a href="content-studio.html">Content</a><a href="commerce.html">Commerce</a><a href="email.html">Email</a><a href="operations.html">Operations</a><a href="deployment.html">Deploy</a><a href="licensing.html" class="on">Licensing</a><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a></nav>
+    <div class="docs-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn--teal btn--sm" href="installation.html"><i class="bi bi-download"></i> Get started</a>
+      <button class="icon-btn docs-burger" type="button" data-docs-burger aria-expanded="false" aria-label="Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="On this page"><a href="#dakidarts">Dakid Arts</a><a href="#hub">LicenseHub</a><a href="#codester">Codester</a><a href="#demo">Demo</a><a href="#bypass">Limits</a></aside>
+  <div class="docs-content">
+    <p class="eyebrow">Distributions</p>
+    <h1>Licensing</h1>
+    <p class="lede">Dakid Arts enforcement, the Codester marketplace edition and the read-only demo.</p>
+    <section id="dakidarts" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Dakid Arts</p>
+  <h2>Dakid Arts edition</h2>
+  <p>When MOVERSE is bought from Dakid Arts, the archive is built with <code>config/edition.py</code> locked: <code>LICENSE_ENFORCEMENT = True</code>, <code>LICENSE_DOMAIN_LOCK = True</code> and the LicenseHub URL pinned. After deployment, sign in and open <code>/space/license/</code>, enter the key from your Dakid Arts account, and activate. The installation binds to the domain you activated on.</p><p>The gate checks a signed certificate, not just local flags: flipping a database boolean cannot unlock it. There is no environment variable or console setting that disables enforcement in a Dakid Arts build.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/payments.png" alt="The console where providers are configured; licensing lives beside it under Settings → License." loading="lazy" data-lightbox data-caption="The console where providers are configured; licensing lives beside it under Settings → License.">
+  <figcaption>The console where providers are configured; licensing lives beside it under Settings → License.</figcaption>
+</figure>
+</section><section id="hub" style="margin-bottom:2.4rem">
+  <p class="eyebrow">How it works</p>
+  <h2>LicenseHub</h2>
+  <p>The client talks to <code>/api/licensing/v1/</code> on the configured hub with the installation ID, domain, version and product key. Activation returns the license, activation record, a signed certificate and the public key. The certificate is Ed25519-signed over canonical JSON and verified locally before the console unlocks. A periodic <code>check_license</code> command refreshes it; the included timer runs every six hours.</p>
+</section><section id="codester" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Codester</p>
+  <h2>Codester edition</h2>
+  <p>The Codester archive is built without the licensing app and runtime gate. It is not “license-free”: the Codester marketplace license still applies to the purchase. The build script removes the app and writes an edition marker with enforcement off and an empty hub URL. Nav entries for the license screen disappear automatically.</p><div class="code-block"><code>python scripts/build_distribution.py --edition dakidarts
+python scripts/build_distribution.py --edition codester</code></div>
+</section><section id="demo" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Demo</p>
+  <h2>Demo</h2>
+  <p>The demo is an environment, not a distribution: any installation can run with <code>MOVERSE_ENV=demo</code> and becomes read-only. The public preview at <code>demo-moverse.dakidarts.com</code> is deployed from <code>/home/dakid/djapps/moverse</code>. Buyers do not receive a separate demo download.</p>
+</section><section id="bypass" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Limits</p>
+  <h2>What cannot be done</h2>
+  <div class="callout callout--danger"><b>There is no supported bypass</b><p>No <code>.env</code> value, database row, console toggle or command turns off the Dakid Arts check. Moving a license to another domain requires a transfer from the Dakid Arts account, then activation on the new host. Tampering with the source is a licence violation, not a configuration option.</p></div>
+</section>
+  </div>
+</div>
+</main>
+<footer class="docs-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+        <p>A riverfront spa and resort, made as a Django application. This manual is for the people who will run it, rebrand it and hand it to their own clients.</p>
+      </div>
+      <div><h3>The manual</h3><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce &amp; bookings</a></div>
+      <div><h3>The systems</h3><a href="email.html">Email Studio</a><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a></div>
+      <div><h3>More</h3><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a><a href="features.html">All features</a><a href="https://dakidarts.com">Dakid Arts</a></div>
+    </div>
+    <div class="footer-base"><span>© 2026 MOVERSE · Dakid Arts®. Built slowly on the Singapore River.</span><span>Django 5.2 · Six languages · UUID everywhere</span></div>
+  </div>
+</footer>
+<div class="lightbox" data-lightbox-root hidden></div>
+<script src="assets/js/docs.js"></script>
+</body>
+</html>

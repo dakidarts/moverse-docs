@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · Answers · MOVERSE Documentation</title>
+<meta name="description" content="The short version of what buyers usually ask before they install.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-header">
+  <div class="wrap">
+    <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+    <nav class="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Install</a><a href="configuration.html">Configure</a><a href="content-studio.html">Content</a><a href="commerce.html">Commerce</a><a href="email.html">Email</a><a href="operations.html">Operations</a><a href="deployment.html">Deploy</a><a href="licensing.html">Licensing</a><a href="gallery.html">Screenshots</a><a href="faq.html" class="on">FAQ</a></nav>
+    <div class="docs-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn--teal btn--sm" href="installation.html"><i class="bi bi-download"></i> Get started</a>
+      <button class="icon-btn docs-burger" type="button" data-docs-burger aria-expanded="false" aria-label="Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="On this page"><a href="#questions">Questions</a></aside>
+  <div class="docs-content">
+    <p class="eyebrow">Answers</p>
+    <h1>FAQ</h1>
+    <p class="lede">The short version of what buyers usually ask before they install.</p>
+    <section id="questions" style="margin-bottom:2.4rem">
+  
+  <h2>The questions we hear most</h2>
+  <details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">Is this a theme or a full application?</summary><p style="margin:.6rem 0 0">A full Django application. The original HTML template is the visual source of truth, and the backend renders the same design from the database with a CMS, commerce, bookings, services, email, support and analytics.</p></details><details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">Can I remove the MOVERSE name and demo content?</summary><p style="margin:.6rem 0 0">Yes. The brand is a setting, and every piece of demo content is a database row you can edit or delete. Nothing about the buyer's brand is hardcoded in templates.</p></details><details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">Do I need to know Django?</summary><p style="margin:.6rem 0 0">To run it, no: the console covers content, brand, commerce and email. To extend the data model or add a section, yes - it is a normal Django project with bounded apps and documented conventions.</p></details><details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">Which database should I use?</summary><p style="margin:.6rem 0 0">SQLite is fine for development and small sites. PostgreSQL is recommended for production and is supported through environment variables.</p></details><details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">Can I use it for a client?</summary><p style="margin:.6rem 0 0">The Codester marketplace license governs that purchase. The Dakid Arts edition is licensed per production domain through LicenseHub; check your license terms for client work.</p></details><details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">How do I move the site to another domain?</summary><p style="margin:.6rem 0 0">In the Dakid Arts edition, transfer the license from your Dakid Arts account, update the domain and activate again at /space/license/. The domain lock is intentional.</p></details><details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">Does the demo let me try everything?</summary><p style="margin:.6rem 0 0">You can browse every surface read-only. Writes are refused with a friendly message, except for sign-in and tracking. Buy the script to make changes.</p></details><details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">Are there hidden third-party services?</summary><p style="margin:.6rem 0 0">No. Email goes through your SMTP or ESP account, payments through your own provider keys, and fonts load from Google Fonts (or your own stylesheet). Analytics is first-party in the database.</p></details><details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">How are translations handled?</summary><p style="margin:.6rem 0 0">The six-language interface catalogs are hand-written. Editorial content has per-language fields in the CMS and catalog, editable in the console without any translation service.</p></details><details class="callout" style="margin-bottom:.7rem"><summary style="cursor:pointer;font-weight:600;font-family:var(--display);font-size:1.15rem">What happens to my data on upgrade?</summary><p style="margin:.6rem 0 0">Migrations are additive. Your .env, database and media are untouched, and settings survive because they live in the database.</p></details><p style="margin-top:1.4rem">Still unsure? <a href="https://dakidarts.com">Dakid Arts</a> is the place to ask.</p>
+</section>
+  </div>
+</div>
+</main>
+<footer class="docs-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+        <p>A riverfront spa and resort, made as a Django application. This manual is for the people who will run it, rebrand it and hand it to their own clients.</p>
+      </div>
+      <div><h3>The manual</h3><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce &amp; bookings</a></div>
+      <div><h3>The systems</h3><a href="email.html">Email Studio</a><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a></div>
+      <div><h3>More</h3><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a><a href="features.html">All features</a><a href="https://dakidarts.com">Dakid Arts</a></div>
+    </div>
+    <div class="footer-base"><span>© 2026 MOVERSE · Dakid Arts®. Built slowly on the Singapore River.</span><span>Django 5.2 · Six languages · UUID everywhere</span></div>
+  </div>
+</footer>
+<div class="lightbox" data-lightbox-root hidden></div>
+<script src="assets/js/docs.js"></script>
+</body>
+</html>

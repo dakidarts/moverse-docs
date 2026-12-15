@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Studio · Editing · MOVERSE Documentation</title>
+<meta name="description" content="How pages are composed, translated and published without a developer.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-header">
+  <div class="wrap">
+    <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+    <nav class="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Install</a><a href="configuration.html">Configure</a><a href="content-studio.html" class="on">Content</a><a href="commerce.html">Commerce</a><a href="email.html">Email</a><a href="operations.html">Operations</a><a href="deployment.html">Deploy</a><a href="licensing.html">Licensing</a><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a></nav>
+    <div class="docs-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn--teal btn--sm" href="installation.html"><i class="bi bi-download"></i> Get started</a>
+      <button class="icon-btn docs-burger" type="button" data-docs-burger aria-expanded="false" aria-label="Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="On this page"><a href="#pages">Pages</a><a href="#editor">Editor</a><a href="#sections">Sections</a><a href="#translations">Languages</a><a href="#media">Media</a><a href="#publishing">Publishing</a><a href="#navigation">Navigation & redirects</a></aside>
+  <div class="docs-content">
+    <p class="eyebrow">Editing</p>
+    <h1>Content Studio</h1>
+    <p class="lede">How pages are composed, translated and published without a developer.</p>
+    <section id="pages" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Content Studio</p>
+  <h2>Pages and templates</h2>
+  <p>Open <code>/space/studio/</code> for the page list. Tabs separate all pages, published, drafts and archived; filters search titles, paths and keys. Each row shows a thumbnail or type icon, the path, status, section count and last update. Create a page with a title and a path; detail templates are pages too, marked as templates and tied to a catalog type.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/studio-pages.png" alt="The page list: statuses, thumbnails, paths and pagination." loading="lazy" data-lightbox data-caption="The page list: statuses, thumbnails, paths and pagination.">
+  <figcaption>The page list: statuses, thumbnails, paths and pagination.</figcaption>
+</figure>
+</section><section id="editor" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Editing</p>
+  <h2>The editor</h2>
+  <p>Click a page to open the three-panel editor.</p><ul><li><b>Left rail and panel</b> - the section stack. Drag to reorder, hide, duplicate or delete. The Add drawer holds every section in the registry, grouped, plus your saved reusable sections.</li><li><b>Centre</b> - a live preview with desktop, tablet and mobile widths, a zoom control and a draft badge.</li><li><b>Right inspector</b> - the fields of the selected section, generated from its definition, with grouped controls and a WYSIWYG body editor.</li><li><b>Topbar</b> - page switcher, language, undo/redo, refresh, view live, discard, save and publish.</li></ul><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/studio-editor.png" alt="Structure on the left, the page in the middle, fields on the right." loading="lazy" data-lightbox data-caption="Structure on the left, the page in the middle, fields on the right.">
+  <figcaption>Structure on the left, the page in the middle, fields on the right.</figcaption>
+</figure>
+</section><section id="sections" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Sections</p>
+  <h2>Sections and fields</h2>
+  <p>A section is a named JSON object with settings and translations. The registry in <code>apps/cms/sections.py</code> declares each one's fields, defaults and icon. Field types include text, textarea, rich text, number, range, checkbox, select, colour, image, link, repeater and collection source. Adding a new section means a definition plus a Django template - no editor code.</p>
+</section><section id="advanced" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Advanced</p>
+  <h2>Advanced section controls</h2>
+  <p>Every section also has an advanced group in the inspector: an <b>anchor ID</b> for deep links, a <b>CSS class</b>, per-device hiding (desktop, tablet, mobile) and scoped <b>custom CSS</b>. These are stored with the section, not in code, and render as a wrapper with a media query and a scoped style block.</p><p>The editor is built for real work: drafts carry a version so two tabs cannot silently overwrite each other, a page lock with a heartbeat stops two people editing at once, ⌘S saves, ⌘Z/⇧⌘Z undo and redo, and copying a section puts it on the clipboard for another page. The revision history compares a past revision with the current draft before restoring it.</p>
+</section><section id="translations" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Languages</p>
+  <h2>Writing in six languages</h2>
+  <p>English is the source. Use the language selector in the topbar to translate a section field by field; the inspector shows the English value as a placeholder. Page titles and SEO fields are translated in the SEO panel. Arabic previews render right to left.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/studio-translations.png" alt="Translation coverage, page by page." loading="lazy" data-lightbox data-caption="Translation coverage, page by page.">
+  <figcaption>Translation coverage, page by page.</figcaption>
+</figure>
+</section><section id="media" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Media</p>
+  <h2>Media library</h2>
+  <p><code>/space/studio/media/</code> stores images, video, audio and documents in folders. Uploads are inspected for dimensions, MIME type, size and checksum; images get WebP thumb and medium renditions. Alt text, captions, tags and public visibility are editable per asset. The same library powers the image picker inside the editor.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/studio-media.png" alt="The media library with folders, filters and renditions." loading="lazy" data-lightbox data-caption="The media library with folders, filters and renditions.">
+  <figcaption>The media library with folders, filters and renditions.</figcaption>
+</figure>
+</section><section id="publishing" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Publishing</p>
+  <h2>Draft, publish, schedule, restore</h2>
+  <p>Edits are kept as a draft while the published page stays live. Save writes the draft, Publish promotes it and creates a revision, Schedule publishes a saved draft at a chosen time, and Discard returns to the published version. The History panel restores any revision as a new draft. Pages can be cloned, exported and imported as JSON.</p>
+</section><section id="navigation" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Around the editor</p>
+  <h2>Navigation, redirects and the content library</h2>
+  <p>Navigation manages every menu. Redirects keep old links alive with hit counters; the demo seed adds a rule for every legacy <code>.html</code> path. The content library holds sections saved as reusable, ready to insert into another page.</p><figure class="shot ">
+  <div class="shot__bar"><i></i><i></i><i></i><span>demo-moverse.dakidarts.com</span></div>
+  <img src="assets/screenshots/studio-navigation.png" alt="Menus for the header, drawer, footer and legal row." loading="lazy" data-lightbox data-caption="Menus for the header, drawer, footer and legal row.">
+  <figcaption>Menus for the header, drawer, footer and legal row.</figcaption>
+</figure>
+</section>
+  </div>
+</div>
+</main>
+<footer class="docs-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+        <p>A riverfront spa and resort, made as a Django application. This manual is for the people who will run it, rebrand it and hand it to their own clients.</p>
+      </div>
+      <div><h3>The manual</h3><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce &amp; bookings</a></div>
+      <div><h3>The systems</h3><a href="email.html">Email Studio</a><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a></div>
+      <div><h3>More</h3><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a><a href="features.html">All features</a><a href="https://dakidarts.com">Dakid Arts</a></div>
+    </div>
+    <div class="footer-base"><span>© 2026 MOVERSE · Dakid Arts®. Built slowly on the Singapore River.</span><span>Django 5.2 · Six languages · UUID everywhere</span></div>
+  </div>
+</footer>
+<div class="lightbox" data-lightbox-root hidden></div>
+<script src="assets/js/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment · Shipping · MOVERSE Documentation</title>
+<meta name="description" content="Gunicorn on 8054, nginx, systemd timers, the demo environment and the documentation vhosts.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-header">
+  <div class="wrap">
+    <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+    <nav class="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html">Install</a><a href="configuration.html">Configure</a><a href="content-studio.html">Content</a><a href="commerce.html">Commerce</a><a href="email.html">Email</a><a href="operations.html">Operations</a><a href="deployment.html" class="on">Deploy</a><a href="licensing.html">Licensing</a><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a></nav>
+    <div class="docs-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn--teal btn--sm" href="installation.html"><i class="bi bi-download"></i> Get started</a>
+      <button class="icon-btn docs-burger" type="button" data-docs-burger aria-expanded="false" aria-label="Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="On this page"><a href="#files">Deploy files</a><a href="#layout">VPS layout</a><a href="#env">Environment</a><a href="#systemd">Services & timers</a><a href="#nginx">nginx</a><a href="#demo">Demo mode</a><a href="#backup">Backups & upgrades</a></aside>
+  <div class="docs-content">
+    <p class="eyebrow">Shipping</p>
+    <h1>Deployment</h1>
+    <p class="lede">Gunicorn on 8054, nginx, systemd timers, the demo environment and the documentation vhosts.</p>
+    <section id="files" style="margin-bottom:2.4rem">
+  <p class="eyebrow">The box</p>
+  <h2>What ships in <code>deploy/</code></h2>
+  <p>The repository includes a working deployment for the demo VPS:</p><div class="code-block"><code>deploy/moverse.service              gunicorn on 127.0.0.1:8054
+deploy/nginx.conf                  demo + documentation vhosts
+deploy/.env.example                the environment template
+deploy/healthcheck.sh              curl /health/ and check the JSON
+deploy/release.sh                  pull, install, migrate, collect, restart
+deploy/moverse-check-license.*      LicenseHub revalidation timer
+deploy/moverse-send-campaigns.*     scheduled campaign sender
+deploy/moverse-run-automations.*    delayed automation delivery
+deploy/moverse-rollup-analytics.*   daily analytics rollups</code></div>
+</section><section id="layout" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Where it lives</p>
+  <h2>The VPS layout</h2>
+  <p>The demo lives at <code>/home/dakid/djapps/moverse</code> and gunicorn listens on <b>8054</b>. The public demo is <code>https://demo-moverse.dakidarts.com</code>; the buyer documentation is served at <code>https://moverse.dakidarts.com</code> from the <code>documentations/</code> directory.</p><div class="code-block"><code>/home/dakid/djapps/moverse/          the application
+/home/dakid/djapps/moverse/.venv/    its virtual environment
+/home/dakid/djapps/moverse/.env      the environment file
+/home/dakid/djapps/moverse/media/    uploaded media
+/home/dakid/djapps/moverse/staticfiles/  collectstatic output
+/home/dakid/djapps/moverse/documentations/  the HTML manual</code></div>
+</section><section id="env" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Configuration</p>
+  <h2>Environment</h2>
+  <p>Copy <code>deploy/.env.example</code> to <code>.env</code> and edit it. Keep <code>MOVERSE_ENV=demo</code> for the public preview; a normal install omits it.</p><div class="code-block"><code>DEBUG=0
+SECRET_KEY=...
+ALLOWED_HOSTS=demo-moverse.dakidarts.com,127.0.0.1
+CSRF_TRUSTED_ORIGINS=https://demo-moverse.dakidarts.com
+MOVERSE_ENV=demo</code></div>
+</section><section id="systemd" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Running</p>
+  <h2>Services and timers</h2>
+  <p>Install the unit, then the timers:</p><div class="code-block"><code>sudo cp deploy/moverse.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now moverse
+
+sudo cp deploy/moverse-*.service deploy/moverse-*.timer /etc/systemd/system/
+sudo systemctl enable --now moverse-check-license.timer \
+  moverse-send-campaigns.timer moverse-run-automations.timer \
+  moverse-rollup-analytics.timer</code></div><p>The health check is <code>curl -fsS http://127.0.0.1:8054/health/</code>; it returns JSON with the database state, version, edition and environment.</p>
+</section><section id="nginx" style="margin-bottom:2.4rem">
+  <p class="eyebrow">The edge</p>
+  <h2>nginx and HTTPS</h2>
+  <p>The included configuration proxies the demo to <code>127.0.0.1:8054</code>, serves static and media directly, and hosts the documentation as a static site on its own domain. Issue certificates with certbot for both names before enabling the TLS blocks.</p>
+</section><section id="demo" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Demo</p>
+  <h2>The demo environment</h2>
+  <p><code>MOVERSE_ENV=demo</code> activates <code>DemoReadOnlyMiddleware</code>: every unsafe request is refused with a friendly 403, except sign-in/out, language switching, analytics beacons and payment webhooks. Reads are untouched, so buyers can click through the whole console and public site. It is an environment of a normal install, not a buyer edition.</p>
+</section><section id="backup" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Care</p>
+  <h2>Backups and upgrades</h2>
+  <p>Back up the database and media together. For SQLite, stop the service or use <code>sqlite3 db.sqlite3 ".backup backup.sqlite3"</code>; for PostgreSQL use <code>pg_dump</code>. Media is <code>media/</code> or the S3 bucket.</p><p>Upgrading is <code>deploy/release.sh</code>: pull, install requirements, migrate, collectstatic, restart, health check. Migrations are additive and never delete buyer content.</p>
+</section>
+  </div>
+</div>
+</main>
+<footer class="docs-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+        <p>A riverfront spa and resort, made as a Django application. This manual is for the people who will run it, rebrand it and hand it to their own clients.</p>
+      </div>
+      <div><h3>The manual</h3><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce &amp; bookings</a></div>
+      <div><h3>The systems</h3><a href="email.html">Email Studio</a><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a></div>
+      <div><h3>More</h3><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a><a href="features.html">All features</a><a href="https://dakidarts.com">Dakid Arts</a></div>
+    </div>
+    <div class="footer-base"><span>© 2026 MOVERSE · Dakid Arts®. Built slowly on the Singapore River.</span><span>Django 5.2 · Six languages · UUID everywhere</span></div>
+  </div>
+</footer>
+<div class="lightbox" data-lightbox-root hidden></div>
+<script src="assets/js/docs.js"></script>
+</body>
+</html>

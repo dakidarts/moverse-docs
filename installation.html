@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation · Getting started · MOVERSE Documentation</title>
+<meta name="description" content="From a fresh archive to a running house in five minutes, then the first-run checklist.">
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/libs/bootstrap-icons/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/docs.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="docs-header">
+  <div class="wrap">
+    <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+    <nav class="docs-nav" aria-label="Documentation"><a href="index.html">Overview</a><a href="features.html">Features</a><a href="installation.html" class="on">Install</a><a href="configuration.html">Configure</a><a href="content-studio.html">Content</a><a href="commerce.html">Commerce</a><a href="email.html">Email</a><a href="operations.html">Operations</a><a href="deployment.html">Deploy</a><a href="licensing.html">Licensing</a><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a></nav>
+    <div class="docs-actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"><i class="bi bi-moon-stars"></i></button>
+      <a class="btn btn--teal btn--sm" href="installation.html"><i class="bi bi-download"></i> Get started</a>
+      <button class="icon-btn docs-burger" type="button" data-docs-burger aria-expanded="false" aria-label="Menu"><i class="bi bi-list"></i></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="On this page"><a href="#requirements">What you need</a><a href="#install">Install</a><a href="#first-run">First run</a><a href="#upgrade">Upgrading</a><a href="#troubleshooting">Troubleshooting</a></aside>
+  <div class="docs-content">
+    <p class="eyebrow">Getting started</p>
+    <h1>Installation</h1>
+    <p class="lede">From a fresh archive to a running house in five minutes, then the first-run checklist.</p>
+    <section id="requirements" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Before you start</p>
+  <h2>What you need</h2>
+  <p>MOVERSE runs on <b>Python 3.11 to 3.14</b> and <b>Django 5.2</b>. A database is optional at first: SQLite is the development default and PostgreSQL is used in production. Image renditions use Pillow; S3 storage uses boto3 and django-storages, both in <code>requirements.txt</code>.</p>
+<ul><li>Python 3.11+ with pip and a virtual environment</li><li>SQLite (default) or PostgreSQL 14+</li><li>An SMTP account or an email service provider for real mail</li><li>Optional: an S3 bucket and CloudFront distribution for media</li></ul>
+</section><section id="install" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Install</p>
+  <h2>Install in five minutes</h2>
+  <p>Unzip the archive, then from its root:</p><div class="code-block"><code>python -m venv .venv
+. .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+cp deploy/.env.example .env
+# edit .env: SECRET_KEY and ALLOWED_HOSTS at minimum
+
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver</code></div><p>Open <code>http://127.0.0.1:8000/</code> for the public site and <code>/space/</code> for the console. There is no Django admin dependency: the console is the administration surface.</p>
+<div class="callout"><b>Want the MOVERSE demo content?</b><p>Run <code>python manage.py seed_moverse</code> after migrating. It imports the rooms, rituals, retreats, experiences, projects, journal posts, products, team, offers, dining, gallery, FAQ, navigation and the full CMS page tree from the template's own source data, and copies the photography. Re-run it with <code>--refresh-pages</code> to overwrite edited pages, or without it to keep your edits.</p></div>
+</section><section id="first-run" style="margin-bottom:2.4rem">
+  <p class="eyebrow">First run</p>
+  <h2>The first-run checklist</h2>
+  <ol><li>Sign in at <code>/space/</code> and open <b>Settings</b>.</li><li>Set the brand name, tagline, contact details, domain and currency.</li><li>Upload your logo, dark logo, mark, favicon and social image under <b>Branding</b>.</li><li>Choose the theme colours and fonts under <b>Theme</b>.</li><li>Add your social profiles and SEO/analytics IDs.</li><li>Configure <b>Email delivery</b> at <code>/space/emails/provider/</code>.</li><li>Configure a payment provider at <code>/space/payments/</code> if you sell.</li><li>Review <b>Navigation</b> and publish your first page in the <b>Content Studio</b>.</li></ol>
+</section><section id="upgrade" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Later</p>
+  <h2>Upgrading</h2>
+  <p>Keep your <code>.env</code> and database, replace the code, then:</p><div class="code-block"><code>pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+# restart gunicorn / your service</code></div><p>Media files live outside the code (in <code>media/</code> or S3), and settings live in the database, so an upgrade never asks you to re-enter the brand.</p>
+</section><section id="troubleshooting" style="margin-bottom:2.4rem">
+  <p class="eyebrow">Help</p>
+  <h2>If something is off</h2>
+  <div class="callout callout--danger"><b>A page says "Not found"</b><p>The path must exist as a published CMS page. Check <code>/space/studio/</code> and the redirects workbench. Old flat <code>.html</code> links are redirected after the demo seed.</p></div>
+<div class="callout"><b>Mail is not arriving</b><p>In development, Django prints emails to the terminal unless you configure SMTP. In production, set the delivery provider in the Email Studio and send a test from there.</p></div>
+<div class="callout callout--jade"><b>Images are missing</b><p>Run <code>seed_moverse</code> for the demo photography, or upload your own in the media library. In production, make sure <code>media/</code> or your S3 bucket is served.</p></div>
+</section>
+  </div>
+</div>
+</main>
+<footer class="docs-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="docs-brand" href="index.html"><img src="assets/images/logo-mark.svg" alt=""><span><b>MOVERSE</b><span>Documentation</span></span></a>
+        <p>A riverfront spa and resort, made as a Django application. This manual is for the people who will run it, rebrand it and hand it to their own clients.</p>
+      </div>
+      <div><h3>The manual</h3><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="commerce.html">Commerce &amp; bookings</a></div>
+      <div><h3>The systems</h3><a href="email.html">Email Studio</a><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a></div>
+      <div><h3>More</h3><a href="gallery.html">Screenshots</a><a href="faq.html">FAQ</a><a href="features.html">All features</a><a href="https://dakidarts.com">Dakid Arts</a></div>
+    </div>
+    <div class="footer-base"><span>© 2026 MOVERSE · Dakid Arts®. Built slowly on the Singapore River.</span><span>Django 5.2 · Six languages · UUID everywhere</span></div>
+  </div>
+</footer>
+<div class="lightbox" data-lightbox-root hidden></div>
+<script src="assets/js/docs.js"></script>
+</body>
+</html>
